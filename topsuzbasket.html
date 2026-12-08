@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyun Sahası — Topsuz Basketbol Oyunu (5. Sınıf Türkçe)</title>
+    <style>
+        /* =========================================================
+           1. TAMAMEN BAĞIMSIZ (OFFLINE / NO-CDN) CSS TASARIM SİSTEMİ
+           ========================================================= */
+        :root {
+            --bg-court: #fffbeb;
+            --bg-court-warm: #fef3c7;
+            --navy-950: #020617;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --orange-600: #ea580c;
+            --orange-500: #f97316;
+            --orange-400: #fb923c;
+            --orange-100: #ffedd5;
+            --orange-50: #fff7ed;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-100: #fef3c7;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --rose-600: #e11d48;
+            --rose-500: #f43f5e;
+            --rose-100: #ffe4e6;
+            --rose-50: #fff1f2;
+            --blue-700: #1d4ed8;
+            --blue-600: #2563eb;
+            --blue-100: #dbeafe;
+            --blue-50: #eff6ff;
+            --purple-700: #6d28d9;
+            --purple-600: #7c3aed;
+            --purple-100: #ede9fe;
+            --white: #ffffff;
+            --font-display: "Trebuchet MS", "Segoe UI", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+            --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+            --shadow-xl: 0 24px 50px rgba(2, 6, 23, 0.22);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: var(--font-body);
+            color: var(--navy-800);
+            background-color: var(--bg-court);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 58%),
+                repeating-linear-gradient(90deg, rgba(217, 119, 6, 0.045) 0px, rgba(217, 119, 6, 0.045) 44px, transparent 44px, transparent 88px),
+                repeating-linear-gradient(0deg, rgba(217, 119, 6, 0.03) 0px, rgba(217, 119, 6, 0.03) 120px, transparent 120px, transparent 240px);
+            overflow-x: hidden;
+            line-height: 1.55;
+        }
+
+        body::selection {
+            background: var(--orange-500);
+            color: var(--white);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           2. ÜST SKOR TABELASI & ÇEYREK GEÇİŞ ÇUBUĞU
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--navy-900);
+            color: var(--white);
+            border-bottom: 4px solid var(--orange-500);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-inner {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent;
+            border: none;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: var(--radius-md);
+        }
+
+        .brand-btn:hover .brand-logo {
+            transform: rotate(12deg);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--orange-400), var(--orange-600));
+            border: 2px solid var(--orange-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--orange-400);
+            letter-spacing: 0.3px;
+            line-height: 1.15;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 0.72rem;
+            color: var(--slate-300);
+            font-weight: 600;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .quarter-nav-bar {
+            background: var(--navy-950);
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .quarter-nav-inner {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 7px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .q-nav-btn {
+            background: rgba(30, 41, 59, 0.85);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: var(--radius-full);
+            padding: 5px 12px;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .q-nav-btn:hover {
+            background: var(--slate-700);
+            color: var(--white);
+        }
+
+        .q-nav-btn.active {
+            background: var(--orange-500);
+            border-color: var(--amber-400);
+            color: var(--white);
+        }
+
+        .score-box {
+            background: var(--navy-950);
+            border: 2px solid var(--slate-700);
+            border-radius: var(--radius-md);
+            padding: 5px 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .score-label {
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+        }
+
+        .score-value {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--amber-400);
+            line-height: 1;
+        }
+
+        .score-unit {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--orange-400);
+        }
+
+        .rank-pill {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid #475569;
+            border-radius: var(--radius-md);
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fed7aa;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .icon-btn-siren {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: rgba(251, 113, 133, 0.45);
+            color: #fda4af;
+        }
+
+        .icon-btn-story {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: rgba(251, 191, 36, 0.45);
+            color: #fcd34d;
+        }
+
+        .icon-btn-cert {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+        }
+
+        .icon-btn-publish {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+        }
+
+        .icon-btn-sound {
+            background: var(--slate-800);
+            border-color: var(--slate-600);
+            color: var(--white);
+            padding: 7px 10px;
+        }
+
+        /* =========================================================
+           3. ANA KAPSAYICI, BANNER, KARTLAR VE BUTONLAR
+           ========================================================= */
+        .main-container {
+            flex: 1 0 auto;
+            max-width: 1152px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .hero-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--navy-900) 0%, #172554 55%, var(--navy-900) 100%);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            border: 4px solid rgba(249, 115, 22, 0.85);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #fdba74;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            margin: 12px 0 10px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.2;
+            color: var(--white);
+        }
+
+        .hero-highlight {
+            color: var(--orange-400);
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--amber-400);
+            text-underline-offset: 6px;
+        }
+
+        .hero-desc {
+            margin: 0 0 18px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            max-width: 680px;
+        }
+
+        .name-form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 540px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--slate-600);
+            background: rgba(2, 6, 23, 0.85);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--orange-400);
+        }
+
+        .text-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .light-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--slate-200);
+            background: var(--white);
+            color: var(--navy-900);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .light-input:focus {
+            border-color: var(--purple-600);
+        }
+
+        .btn-sport {
+            background: linear-gradient(135deg, var(--orange-500), var(--amber-500));
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 22px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #9a3412;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+            white-space: nowrap;
+        }
+
+        .btn-sport:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #9a3412;
+            filter: brightness(1.04);
+        }
+
+        .btn-sport:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #9a3412;
+        }
+
+        .btn-secondary {
+            background: var(--slate-100);
+            color: var(--slate-700);
+            border: 1px solid var(--slate-300);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--slate-200);
+        }
+
+        .hero-illustration-box {
+            position: relative;
+            background: rgba(2, 6, 23, 0.62);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .saturn-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(30, 58, 138, 0.78);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            color: #e0f2fe;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .info-callout {
+            background: var(--blue-50);
+            border: 2px solid #93c5fd;
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .info-callout-text {
+            margin: 0;
+            font-size: 0.86rem;
+            color: #1e3a8a;
+            max-width: 780px;
+        }
+
+        .progress-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            border: 2px solid #fde68a;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .quarter-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .q-badge {
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--slate-100);
+            color: var(--slate-500);
+            border: 1px solid var(--slate-200);
+        }
+
+        .q-badge.done {
+            background: var(--emerald-100);
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .mode-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            border: 2px solid var(--slate-200);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mode-card.m1:hover { border-color: var(--orange-500); }
+        .mode-card.m2:hover { border-color: var(--blue-600); }
+        .mode-card.m3:hover { border-color: var(--emerald-600); }
+        .mode-card.m4:hover { border-color: var(--purple-600); }
+
+        .mode-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 6px 14px;
+            border-bottom-left-radius: 16px;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .mode-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-top: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .mode-card:hover .mode-icon {
+            transform: scale(1.08);
+        }
+
+        .mode-title {
+            margin: 12px 0 8px;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .mode-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--slate-600);
+        }
+
+        .mode-footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           4. ALT EKRAN ÜST ÇUBUĞU & OYUN KARTLARI
+           ========================================================= */
+        .sub-header {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 12px 16px;
+            border: 2px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sub-title-group {
+            text-align: center;
+        }
+
+        .sub-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .sub-meta {
+            margin: 2px 0 0;
+            font-size: 0.76rem;
+            color: var(--slate-500);
+        }
+
+        .pill-stat {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .hoop-stage {
+            background: linear-gradient(180deg, #0c4a6e 0%, var(--navy-900) 58%, #78350f 100%);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            border: 4px solid var(--orange-400);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 310px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hoop-top-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .shot-badge {
+            background: var(--amber-400);
+            color: var(--navy-950);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .streak-badge {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fed7aa;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .hoop-canvas-area {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shot-banner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 8px 18px;
+            border-radius: 16px;
+            border: 2px solid var(--white);
+            box-shadow: var(--shadow-xl);
+            white-space: nowrap;
+        }
+
+        .coach-box {
+            width: 100%;
+            text-align: center;
+            font-size: 0.84rem;
+            color: #fed7aa;
+            background: rgba(2, 6, 23, 0.36);
+            padding: 9px 14px;
+            border-radius: 14px;
+            z-index: 2;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            border: 2px solid var(--slate-200);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-chip {
+            display: inline-block;
+            background: var(--orange-100);
+            color: var(--orange-600);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            margin: 10px 0 16px;
+            font-family: var(--font-display);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            line-height: 1.35;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            border-radius: 16px;
+            border: 2px solid var(--slate-200);
+            background: var(--white);
+            color: var(--navy-800);
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: var(--orange-400);
+            background: var(--orange-50);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-300);
+            color: var(--navy-900);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-correct {
+            background: var(--emerald-50) !important;
+            border-color: var(--emerald-500) !important;
+            color: #064e3b !important;
+            font-weight: 700 !important;
+        }
+
+        .option-wrong {
+            background: var(--rose-50) !important;
+            border-color: var(--rose-500) !important;
+            color: #881337 !important;
+        }
+
+        .feedback-panel {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 2px solid var(--slate-100);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feedback-msg {
+            padding: 12px 15px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .feedback-ok {
+            background: var(--emerald-50);
+            color: #064e3b;
+            border: 1px solid #6ee7b7;
+        }
+
+        .feedback-err {
+            background: var(--rose-50);
+            color: #881337;
+            border: 1px solid #fda4af;
+        }
+
+        /* =========================================================
+           5. KELİME POTASI, HIZLI HÜCUM, YARATICI KÖŞE & SERTİFİKA
+           ========================================================= */
+        .panel-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            border: 2px solid var(--slate-200);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .vocab-col-title {
+            margin: 0 0 10px;
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .vocab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .vocab-word-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: var(--orange-50);
+            border: 2px solid #fdba74;
+            color: var(--navy-900);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.14s ease, background-color 0.14s ease;
+        }
+
+        .vocab-word-btn:hover:not(:disabled) {
+            background: var(--orange-100);
+            transform: translateX(2px);
+        }
+
+        .vocab-word-btn.selected {
+            background: var(--orange-500);
+            border-color: #9a3412;
+            color: var(--white);
+        }
+
+        .vocab-word-btn.matched {
+            background: var(--emerald-100);
+            border-color: #34d399;
+            color: #065f46;
+            opacity: 0.82;
+            cursor: default;
+        }
+
+        .vocab-def-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: var(--slate-50);
+            border: 2px solid var(--slate-200);
+            color: var(--slate-700);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+
+        .vocab-def-btn:hover:not(:disabled) {
+            background: var(--blue-50);
+            border-color: #60a5fa;
+        }
+
+        .vocab-def-btn.matched {
+            background: var(--emerald-50);
+            border-color: #34d399;
+            color: #065f46;
+            opacity: 0.82;
+            cursor: default;
+        }
+
+        .fb-center {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .timer-card {
+            background: var(--navy-900);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            border: 2px solid var(--slate-700);
+            margin-bottom: 16px;
+        }
+
+        .timer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .timer-track {
+            width: 100%;
+            height: 12px;
+            background: var(--slate-800);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--emerald-500), var(--amber-400));
+            transition: width 0.2s linear;
+        }
+
+        .statement-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 28px 22px;
+            border: 4px solid var(--slate-200);
+            box-shadow: var(--shadow-lg);
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .fb-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .btn-sayi {
+            padding: 16px;
+            border-radius: 18px;
+            border: none;
+            border-bottom: 5px solid #065f46;
+            background: var(--emerald-500);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.08rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-sayi:hover:not(:disabled) {
+            background: var(--emerald-600);
+            transform: translateY(-2px);
+        }
+
+        .btn-faul {
+            padding: 16px;
+            border-radius: 18px;
+            border: none;
+            border-bottom: 5px solid #9f1239;
+            background: var(--rose-500);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.08rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-faul:hover:not(:disabled) {
+            background: var(--rose-600);
+            transform: translateY(-2px);
+        }
+
+        .creative-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .inspiration-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .chip-btn {
+            background: var(--purple-100);
+            color: var(--purple-700);
+            border: 1px solid #c4b5fd;
+            border-radius: var(--radius-full);
+            padding: 5px 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.14s ease, transform 0.14s ease;
+        }
+
+        .chip-btn:hover {
+            background: #ddd6fe;
+            transform: translateY(-1px);
+        }
+
+        .board-panel {
+            background: rgba(254, 243, 199, 0.85);
+            border: 4px solid rgba(180, 83, 9, 0.28);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+        }
+
+        .board-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .idea-note {
+            border-width: 2px;
+            border-style: solid;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .certificate-outer {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 14px;
+            border-radius: var(--radius-xl);
+            border: 4px solid var(--orange-500);
+            box-shadow: var(--shadow-xl);
+            background-image: radial-gradient(var(--amber-500) 1.5px, transparent 1.5px), radial-gradient(var(--orange-600) 1.5px, var(--bg-court) 1.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        .certificate-inner {
+            background: var(--white);
+            border: 2px solid #fcd34d;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+
+        .cert-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 520px;
+            margin: 18px auto;
+        }
+
+        .cert-stat-box {
+            border-radius: 16px;
+            padding: 12px 8px;
+            border: 1px solid var(--slate-200);
+        }
+
+        /* =========================================================
+           6. MODAL PENCERELER & ANİMASYONLAR
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            border: 4px solid var(--orange-400);
+            box-shadow: var(--shadow-xl);
+            max-width: 700px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-head {
+            background: var(--navy-900);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 0.94rem;
+            color: var(--slate-700);
+        }
+
+        .modal-foot {
+            padding: 12px 20px;
+            background: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .code-snippet {
+            background: var(--navy-950);
+            color: #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            line-height: 1.5;
+            border: 1px solid var(--slate-700);
+        }
+
+        @keyframes bounceBall {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(14deg); }
+        }
+
+        .animate-ball {
+            display: inline-flex;
+            animation: bounceBall 2s infinite ease-in-out;
+        }
+
+        @keyframes imaginaryPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.07); opacity: 1; }
+        }
+
+        .imaginary-ball-glow {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: imaginaryPulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes netSwish {
+            0% { transform: scaleX(1) scaleY(1); }
+            30% { transform: scaleX(1.24) scaleY(0.8); }
+            60% { transform: scaleX(0.86) scaleY(1.14); }
+            100% { transform: scaleX(1) scaleY(1); }
+        }
+
+        .swish-net {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: netSwish 0.6s ease-out;
+        }
+
+        @keyframes shootArc {
+            0% { transform: translate(110px, 165px) scale(1.25) rotate(0deg); opacity: 1; }
+            50% { transform: translate(110px, 38px) scale(0.9) rotate(180deg); opacity: 1; }
+            80% { transform: translate(110px, 95px) scale(0.68) rotate(310deg); opacity: 1; }
+            100% { transform: translate(110px, 128px) scale(0.55) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-shoot {
+            animation: shootArc 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes missArc {
+            0% { transform: translate(110px, 165px) scale(1.25) rotate(0deg); opacity: 1; }
+            45% { transform: translate(96px, 68px) scale(0.85) rotate(150deg); opacity: 1; }
+            75% { transform: translate(42px, 105px) scale(0.75) rotate(260deg); opacity: 0.85; }
+            100% { transform: translate(14px, 175px) scale(0.65) rotate(340deg); opacity: 0; }
+        }
+
+        .animate-miss {
+            animation: missArc 0.85s ease-out forwards;
+        }
+
+        .site-footer {
+            background: var(--navy-900);
+            color: #94a3b8;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.78rem;
+            border-top: 1px solid var(--slate-800);
+            margin-top: 28px;
+        }
+
+        @media (min-width: 640px) {
+            .name-form-row { flex-direction: row; }
+            .hero-title { font-size: 2.15rem; }
+            .board-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 768px) {
+            .modes-grid { grid-template-columns: repeat(2, 1fr); }
+            .vocab-grid { grid-template-columns: 5fr 2fr 5fr; align-items: start; }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid { grid-template-columns: 8fr 4fr; }
+            .quiz-grid { grid-template-columns: 5fr 7fr; align-items: stretch; }
+            .creative-grid { grid-template-columns: 5fr 7fr; align-items: start; }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ÜST SKOR TABELASI & ÇEYREK GEÇİŞ ÇUBUĞU -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button type="button" onclick="switchScreen('home')" class="brand-btn" title="Ana Sahaya Dön">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="3 2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3a9 9 0 0 0 0 18"/>
+                        <path d="M3 12h18"/>
+                    </svg>
+                </span>
+                <span>
+                    <h1 class="brand-title">OYUN SAHASI — TOPSUZ BASKETBOL OYUNU</h1>
+                    <p class="brand-sub">5. Sınıf Türkçe • 1. Tema: Oyun Dünyası • Yazar: Mert Arık</p>
+                </span>
+            </button>
+
+            <div class="header-controls">
+                <div class="score-box">
+                    <span class="score-label">SKOR:</span>
+                    <span id="global-score" class="score-value tabular-nums">00</span>
+                    <span class="score-unit">PUAN</span>
+                </div>
+
+                <div class="rank-pill">
+                    <span id="rank-icon">🏀</span>
+                    <span id="rank-title">Çaylak Oyuncu</span>
+                </div>
+
+                <button type="button" onclick="playSirenSound()" class="icon-btn icon-btn-siren" title="İnci ve Taci'nin Ambulans Sireni">
+                    <span>🚑</span>
+                    <span>Siren</span>
+                </button>
+
+                <button type="button" onclick="toggleStoryModal(true)" class="icon-btn icon-btn-story" title="Metin Özetini Oku">
+                    <span>📖</span>
+                    <span>Metni Hatırla</span>
+                </button>
+
+                <button type="button" onclick="switchScreen('certificate')" class="icon-btn icon-btn-cert" title="Başarı Sertifikasını Görüntüle ve Yazdır">
+                    <span>🏆</span>
+                    <span>Sertifika</span>
+                </button>
+
+                <button type="button" onclick="togglePublishModal(true)" class="icon-btn icon-btn-publish" title="Web Bağlantısı Alma ve JSON Yedekleme">
+                    <span>🌐</span>
+                    <span>Yayın &amp; Yedek</span>
+                </button>
+
+                <button type="button" id="sound-toggle" onclick="toggleSound()" class="icon-btn icon-btn-sound" title="Ses Efektlerini Aç/Kapat">
+                    <span id="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="quarter-nav-bar" aria-label="Çeyrek Geçiş Menüsü">
+            <div class="quarter-nav-inner">
+                <button type="button" id="qnav-home" onclick="switchScreen('home')" class="q-nav-btn active">🏟️ Saha Girişi</button>
+                <button type="button" id="qnav-quiz" onclick="switchScreen('quiz')" class="q-nav-btn">🎯 1. Çeyrek: Isınma Turu</button>
+                <button type="button" id="qnav-vocab" onclick="switchScreen('vocab')" class="q-nav-btn">📚 2. Çeyrek: Kelime Potası</button>
+                <button type="button" id="qnav-fastbreak" onclick="switchScreen('fastbreak')" class="q-nav-btn">⚡ 3. Çeyrek: Hızlı Hücum</button>
+                <button type="button" id="qnav-creative" onclick="switchScreen('creative')" class="q-nav-btn">💡 4. Çeyrek: Hayal Oyunun</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="main-container">
+        <!-- EKRAN 0: ANA MENÜ -->
+        <section id="screen-home" class="section-stack">
+            <div class="hero-banner">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-badge">
+                            <span>📘 5. Sınıf Türkçe • Oyun Dünyası Teması | Yazar: Mert Arık</span>
+                        </div>
+                        <h2 class="hero-title">
+                            Top Patladıysa <span class="hero-highlight">Hayal Gücümüz</span> Sahaya Çıkar!
+                        </h2>
+                        <p class="hero-desc">
+                            Kasabada basketbol oynarken top patlayınca <strong>Moni</strong> pes etmedi ve "topsuz basketbol" fikrini ortaya attı! <strong>Mete, İnci, Taci ve Mert</strong> ile birlikte sahaya çıkmaya, <strong>Satürn Devlet Hastanesine</strong> uzanan bu eğlenceli macerayı tamamlamaya hazır mısın?
+                        </p>
+
+                        <div class="name-form-row">
+                            <div class="input-wrapper">
+                                <span class="input-icon" aria-hidden="true">🧢</span>
+                                <input type="text" id="player-name-input" maxlength="35" placeholder="Adını ve Soyadını Yaz (Sertifika ve Kayıt için)" class="text-input">
+                            </div>
+                            <button type="button" onclick="savePlayerName()" class="btn-sport">
+                                Sahaya Çık! 🏀
+                            </button>
+                        </div>
+                        <p id="welcome-player-msg" class="hidden" style="margin: 10px 0 0; font-size: 0.85rem; color: #fcd34d; font-weight: 700;"></p>
+                    </div>
+
+                    <div class="hero-illustration-box">
+                        <div class="saturn-tag">
+                            <svg width="22" height="16" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                                <circle cx="18" cy="12" r="7" fill="#fbbf24"/>
+                                <ellipse cx="18" cy="12" rx="15" ry="4" transform="rotate(-18 18 12)" stroke="#38bdf8" stroke-width="2"/>
+                            </svg>
+                            <span>Satürn Devlet Hst.</span>
+                        </div>
+
+                        <svg width="190" height="170" viewBox="0 0 200 180" fill="none" style="margin-top: 14px;" aria-label="Hayali Basketbol Potası ve Topu">
+                            <rect x="35" y="15" width="130" height="80" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+                            <rect x="70" y="38" width="60" height="42" rx="4" stroke="#ea580c" stroke-width="4"/>
+                            <ellipse cx="100" cy="84" rx="28" ry="7" fill="#9a3412" stroke="#ea580c" stroke-width="4"/>
+                            <path d="M74 86 L82 125 L118 125 L126 86" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4 3"/>
+                            <path d="M84 86 L92 125 M100 86 L100 125 M116 86 L108 125" stroke="#cbd5e1" stroke-width="2"/>
+                            <path d="M78 102 L122 102 M81 114 L119 114" stroke="#cbd5e1" stroke-width="2"/>
+                            <g class="imaginary-ball-glow">
+                                <circle cx="100" cy="148" r="22" fill="#f97316" fill-opacity="0.25" stroke="#fb923c" stroke-width="3" stroke-dasharray="5 3"/>
+                                <path d="M82 138 Q100 148 118 138" stroke="#fdba74" stroke-width="2" stroke-dasharray="3 2"/>
+                                <path d="M100 126 V170" stroke="#fdba74" stroke-width="2" stroke-dasharray="3 2"/>
+                            </g>
+                        </svg>
+                        <span class="font-display" style="font-size: 0.76rem; color: #fdba74; margin-top: 4px; text-align: center;">
+                            ✨ "Oyunlarda bir sorun varsa bir öğrenme fırsatı da vardı."
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Öğretmen / Öğrenci Paylaşılabilir Web Bağlantısı Bilgi Kutusu -->
+            <div class="info-callout">
+                <p class="info-callout-text">
+                    <strong>🌐 Paylaşılabilir Web Linki Nasıl Alınır?</strong> Bu oyun tek başına, çevrimdışı veya sunucuya yüklenerek çalışır. Öğrencilerle paylaşacağın açık bir internet adresi (URL) oluşturmak için bu dosyayı <code>index.html</code> adıyla kaydedip <strong>Netlify Drop</strong> veya <strong>GitHub Pages</strong> üzerine yükleyebilirsin.
+                </p>
+                <button type="button" onclick="togglePublishModal(true)" class="btn-secondary" style="background: var(--white); color: var(--blue-700); border-color: #60a5fa;">
+                    Adımları Gör &amp; JSON Yedekle →
+                </button>
+            </div>
+
+            <!-- İlerleme Çubuğu -->
+            <div class="progress-card">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.6rem;">🏆</span>
+                    <div>
+                        <h3 class="font-display" style="margin: 0; font-size: 0.98rem; color: var(--navy-900);">Maç İlerlemesi (4 Çeyrek)</h3>
+                        <p style="margin: 2px 0 0; font-size: 0.78rem; color: var(--slate-500);">Puanların ve panodaki fikirlerin tarayıcı belleğinde (localStorage) otomatik saklanır.</p>
+                    </div>
+                </div>
+
+                <div class="quarter-badges">
+                    <span id="badge-mod1" class="q-badge">1. Isınma Turu ⏳</span>
+                    <span id="badge-mod2" class="q-badge">2. Kelime Potası ⏳</span>
+                    <span id="badge-mod3" class="q-badge">3. Hızlı Hücum ⏳</span>
+                    <span id="badge-mod4" class="q-badge">4. Hayal Oyunun ⏳</span>
+                    <button type="button" onclick="switchScreen('certificate')" class="btn-sport" style="padding: 7px 14px; font-size: 0.82rem;">
+                        📜 Sertifikayı Al
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Çeyrek Kartı -->
+            <div class="modes-grid">
+                <div onclick="switchScreen('quiz')" class="mode-card m1" role="button" tabindex="0" onkeydown="if(event.key==='Enter')switchScreen('quiz')">
+                    <span class="mode-tag" style="background: var(--orange-500);">1. ÇEYREK • METNİ ANLAMA</span>
+                    <div>
+                        <div class="mode-icon" style="background: var(--orange-100); color: var(--orange-600);">🎯</div>
+                        <h3 class="mode-title">Isınma Turu: Metni Anlama</h3>
+                        <p class="mode-desc">
+                            Patlayan topa Moni'nin bulduğu çözümü, Mete'nin sakatlanma numarasını, İnci ve Taci'nin kurtarma operasyonunu ve Satürn Devlet Hastanesini hatırla; her doğruda potaya basket at!
+                        </p>
+                    </div>
+                    <div class="mode-footer" style="color: var(--orange-600);">
+                        <span>8 Soru • 2'lik &amp; 3'lük Atışlar</span>
+                        <span class="font-display" style="color: var(--navy-900);">Oyuna Başla →</span>
+                    </div>
+                </div>
+
+                <div onclick="switchScreen('vocab')" class="mode-card m2" role="button" tabindex="0" onkeydown="if(event.key==='Enter')switchScreen('vocab')">
+                    <span class="mode-tag" style="background: var(--navy-900); color: var(--amber-400);">2. ÇEYREK • SÖZ VARLIĞI</span>
+                    <div>
+                        <div class="mode-icon" style="background: var(--blue-100); color: var(--blue-700);">📚</div>
+                        <h3 class="mode-title">Kelime Potası</h3>
+                        <p class="mode-desc">
+                            Ders kitabındaki hedef kelimeler olan <strong>Siren, Ambulans, Sedye, Sargı bezi, Pes etmek, Kıvranmak, Teşekkül ve Yıldırmak</strong> sözcüklerini anlamlarıyla eşleştir!
+                        </p>
+                    </div>
+                    <div class="mode-footer" style="color: var(--blue-700);">
+                        <span>8 Hedef Kelime • Hatasız Bonus</span>
+                        <span class="font-display" style="color: var(--navy-900);">Kelimeleri Eşleştir →</span>
+                    </div>
+                </div>
+
+                <div onclick="switchScreen('fastbreak')" class="mode-card m3" role="button" tabindex="0" onkeydown="if(event.key==='Enter')switchScreen('fastbreak')">
+                    <span class="mode-tag" style="background: var(--emerald-600);">3. ÇEYREK • 15 SN ŞUT SAATİ</span>
+                    <div>
+                        <div class="mode-icon" style="background: var(--emerald-100); color: var(--emerald-600);">⚡</div>
+                        <h3 class="mode-title">Hızlı Hücum: Sayı mı, Faul mü?</h3>
+                        <p class="mode-desc">
+                            Şut saati işliyor! Metnin detaylarıyla ilgili verilen 8 hızlı cümle doğruysa <strong>"SAYI! (Doğru)"</strong>, yanlışsa <strong>"FAUL! (Yanlış)"</strong> butonuna bas!
+                        </p>
+                    </div>
+                    <div class="mode-footer" style="color: var(--emerald-600);">
+                        <span>8 Hızlı İfade • 15 Sn Süre</span>
+                        <span class="font-display" style="color: var(--navy-900);">Hücuma Kalk →</span>
+                    </div>
+                </div>
+
+                <div onclick="switchScreen('creative')" class="mode-card m4" role="button" tabindex="0" onkeydown="if(event.key==='Enter')switchScreen('creative')">
+                    <span class="mode-tag" style="background: var(--purple-600);">4. ÇEYREK • HAYAL GÜCÜ</span>
+                    <div>
+                        <div class="mode-icon" style="background: var(--purple-100); color: var(--purple-700);">💡</div>
+                        <h3 class="mode-title">Senin Hayal Oyunun &amp; Sertifika</h3>
+                        <p class="mode-desc">
+                            Hiç oyuncağın veya topun olmasaydı arkadaşlarınla hangi oyunu icat ederdin? Oyununun kurallarını sınıf panosuna as, maçı bitir ve Başarı Sertifikanı al!
+                        </p>
+                    </div>
+                    <div class="mode-footer" style="color: var(--purple-700);">
+                        <span>Sınıf Panosu + Başarı Belgesi</span>
+                        <span class="font-display" style="color: var(--navy-900);">Oyununu Tasarla →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 1: ISINMA TURU -->
+        <section id="screen-quiz" class="section-stack hidden">
+            <div class="sub-header">
+                <button type="button" onclick="switchScreen('home')" class="btn-secondary">← Saha Girişi</button>
+                <div class="sub-title-group">
+                    <h2 class="sub-title">1. Çeyrek: Isınma Turu</h2>
+                    <p id="quiz-progress-text" class="sub-meta">Soru 1 / 8</p>
+                </div>
+                <span class="pill-stat" style="background: var(--orange-100); color: var(--orange-600);">
+                    Bu Tur: <span id="quiz-round-score">0</span> Puan
+                </span>
+            </div>
+
+            <div class="quiz-grid">
+                <div class="hoop-stage">
+                    <div class="hoop-top-row">
+                        <span id="shot-type-badge" class="shot-badge">🏀 2 SAYILIK ATIŞ</span>
+                        <span id="streak-badge" class="streak-badge">Seri: 0 🔥</span>
+                    </div>
+
+                    <div class="hoop-canvas-area">
+                        <svg width="220" height="205" viewBox="0 0 220 200" fill="none" style="overflow: visible;">
+                            <rect x="103" y="85" width="14" height="115" fill="#475569"/>
+                            <rect x="40" y="15" width="140" height="82" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="5"/>
+                            <rect x="78" y="42" width="64" height="44" rx="3" stroke="#ea580c" stroke-width="4"/>
+                            <ellipse cx="110" cy="88" rx="30" ry="7" fill="#7c2d12" stroke="#f97316" stroke-width="4.5"/>
+                            <g id="quiz-hoop-net">
+                                <path d="M82 90 L91 132 L129 132 L138 90" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <path d="M93 90 L100 132 M110 90 L110 132 M127 90 L120 132" stroke="#e2e8f0" stroke-width="2"/>
+                                <path d="M86 108 L134 108 M89 120 L131 120" stroke="#e2e8f0" stroke-width="2"/>
+                            </g>
+                            <g id="quiz-ball" transform="translate(110, 165)">
+                                <circle cx="0" cy="0" r="18" fill="#f97316" stroke="#fff7ed" stroke-width="2.5" stroke-dasharray="5 2"/>
+                                <path d="M-15 -7 Q0 2 15 -7" stroke="#7c2d12" stroke-width="2"/>
+                                <path d="M-15 7 Q0 -2 15 7" stroke="#7c2d12" stroke-width="2"/>
+                                <path d="M0 -18 V18" stroke="#7c2d12" stroke-width="2"/>
+                            </g>
+                        </svg>
+
+                        <div id="shot-result-banner" class="shot-banner hidden"></div>
+                    </div>
+
+                    <p id="coach-comment" class="coach-box">
+                        Moni gibi pes etme! Doğru cevabı seç ve hayali topu potadan geçir.
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <div>
+                        <span id="quiz-category-tag" class="category-chip">Metni Anlama</span>
+                        <h3 id="quiz-question-text" class="question-text">Soru yükleniyor...</h3>
+                        <div id="quiz-options" class="options-list"></div>
+                    </div>
+
+                    <div id="quiz-feedback-area" class="feedback-panel hidden">
+                        <div id="quiz-explanation" class="feedback-msg"></div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="btn-sport">
+                                Sonraki Atış →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 2: KELİME POTASI -->
+        <section id="screen-vocab" class="section-stack hidden">
+            <div class="sub-header">
+                <button type="button" onclick="switchScreen('home')" class="btn-secondary">← Saha Girişi</button>
+                <div class="sub-title-group">
+                    <h2 class="sub-title">2. Çeyrek: Kelime Potası</h2>
+                    <p class="sub-meta">Soldan kelime seç, sağdan doğru anlamını bularak potaya at!</p>
+                </div>
+                <span class="pill-stat" style="background: var(--blue-100); color: var(--blue-700);">
+                    Eşleşen: <span id="vocab-matched-count">0</span> / 8
+                </span>
+            </div>
+
+            <div class="panel-card">
+                <div id="vocab-status-banner" style="margin-bottom: 16px; padding: 11px 14px; border-radius: 14px; background: var(--blue-50); border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.86rem; font-weight: 600; text-align: center;">
+                    🏀 Önce turuncu toplardan bir <strong>hedef kelime</strong> seç, ardından <strong>anlamına</strong> dokun! (Tüm 8 kelimeyi hatasız eşleştirirsen +5 Bonus Puan!)
+                </div>
+
+                <div class="vocab-grid">
+                    <div>
+                        <h4 class="vocab-col-title" style="color: var(--orange-600);">🏀 Metindeki Hedef Kelimeler</h4>
+                        <div id="vocab-words-list" class="vocab-list"></div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 22px; text-align: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 9999px; background: var(--orange-100); border: 4px solid var(--orange-400); display: flex; align-items: center; justify-content: center; font-size: 1.7rem;">
+                            🗑️
+                        </div>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--slate-500); margin-top: 8px;">EŞLEŞTİR &amp; SAYI YAP</span>
+                    </div>
+
+                    <div>
+                        <h4 class="vocab-col-title" style="color: var(--navy-900);">📖 Sözlük Anlamları</h4>
+                        <div id="vocab-defs-list" class="vocab-list"></div>
+                    </div>
+                </div>
+
+                <div id="vocab-complete-box" class="hidden" style="margin-top: 20px; padding: 20px; border-radius: 18px; background: linear-gradient(135deg, var(--emerald-500), #0d9488); color: var(--white); text-align: center;">
+                    <h4 class="font-display" style="margin: 0 0 6px; font-size: 1.35rem;">🎉 Harika! Tüm Hedef Kelimeleri Potaya Gönderdin!</h4>
+                    <p id="vocab-complete-summary" style="margin: 0 0 14px; font-size: 0.9rem;"></p>
+                    <button type="button" onclick="switchScreen('home')" class="btn-secondary" style="background: var(--white); color: var(--emerald-600);">
+                        Saha Girişine Dön
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 3: HIZLI HÜCUM -->
+        <section id="screen-fastbreak" class="section-stack hidden">
+            <div class="sub-header">
+                <button type="button" onclick="stopFastBreak(); switchScreen('home')" class="btn-secondary">← Saha Girişi</button>
+                <div class="sub-title-group">
+                    <h2 class="sub-title">3. Çeyrek: Hızlı Hücum</h2>
+                    <p id="fb-counter" class="sub-meta">İfade 1 / 8</p>
+                </div>
+                <span class="pill-stat" style="background: var(--emerald-100); color: var(--emerald-600);">
+                    Skor: <span id="fb-score">0</span>
+                </span>
+            </div>
+
+            <div id="fb-intro" class="panel-card fb-center" style="text-align: center; padding: 32px 24px;">
+                <div class="animate-ball" style="width: 72px; height: 72px; border-radius: 22px; background: var(--emerald-100); color: var(--emerald-600); align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 14px;">
+                    ⏱️
+                </div>
+                <h3 class="font-display" style="margin: 0 0 10px; font-size: 1.65rem; color: var(--navy-900);">15 Saniye Şut Saati Başlıyor!</h3>
+                <p style="margin: 0 auto 20px; max-width: 500px; color: var(--slate-600); font-size: 0.94rem;">
+                    Ekrana Mert Arık'ın <strong>"Topsuz Basketbol Oyunu"</strong> metniyle ilgili <strong>8 hızlı yargı cümlesi</strong> gelecek. Her ifade için <strong>15 saniyen</strong> var! Doğruysa <strong style="color: var(--emerald-600);">SAYI! (Doğru)</strong>, yanlışsa <strong style="color: var(--rose-600);">FAUL! (Yanlış)</strong> butonuna bas.
+                </p>
+                <button type="button" onclick="startFastBreak()" class="btn-sport" style="background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600)); box-shadow: 0 5px 0 #065f46;">
+                    Düdüğü Çal ve Başla! 📣
+                </button>
+            </div>
+
+            <div id="fb-game-area" class="fb-center hidden">
+                <div class="timer-card">
+                    <div class="timer-top">
+                        <span style="font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: #94a3b8;">ŞUT SAATİ</span>
+                        <span id="fb-timer-text" class="font-display tabular-nums" style="font-size: 1.4rem; font-weight: 700; color: var(--amber-400);">15 sn</span>
+                    </div>
+                    <div class="timer-track">
+                        <div id="fb-timer-bar" class="timer-fill"></div>
+                    </div>
+                </div>
+
+                <div id="fb-statement-card" class="statement-box">
+                    <span style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--slate-500); margin-bottom: 10px;">METİNDE BÖYLE MİYDİ?</span>
+                    <p id="fb-statement-text" class="font-display" style="margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--navy-900);">
+                        İfade yükleniyor...
+                    </p>
+                    <div id="fb-instant-feedback" class="hidden" style="margin-top: 14px; padding: 7px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;"></div>
+                </div>
+
+                <div class="fb-actions">
+                    <button type="button" onclick="answerFastBreak(true)" class="btn-sayi">
+                        <span style="font-size: 1.6rem;">🏀</span>
+                        <span>SAYI! (Doğru)</span>
+                    </button>
+                    <button type="button" onclick="answerFastBreak(false)" class="btn-faul">
+                        <span style="font-size: 1.6rem;">🛑</span>
+                        <span>FAUL! (Yanlış)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="fb-result-area" class="panel-card fb-center hidden" style="text-align: center; padding: 30px 22px;">
+                <div style="font-size: 3rem;">🏁</div>
+                <h3 class="font-display" style="margin: 8px 0; font-size: 1.6rem; color: var(--navy-900);">Hızlı Hücum Tamamlandı!</h3>
+                <p id="fb-final-summary" style="margin: 0 0 18px; color: var(--slate-600);"></p>
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="startFastBreak()" class="btn-secondary">Tekrar Oyna ↻</button>
+                    <button type="button" onclick="switchScreen('home')" class="btn-sport">Saha Girişine Dön →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 4: SENİN HAYAL OYUNUN -->
+        <section id="screen-creative" class="section-stack hidden">
+            <div class="sub-header">
+                <button type="button" onclick="switchScreen('home')" class="btn-secondary">← Saha Girişi</button>
+                <div class="sub-title-group">
+                    <h2 class="sub-title">4. Çeyrek: Senin Hayal Oyunun</h2>
+                    <p class="sub-meta">Oyununu icat et, panoya as (+15 Puan) ve sertifikanı al!</p>
+                </div>
+                <span class="pill-stat" style="background: var(--purple-100); color: var(--purple-700);">+15 Bonus Puan</span>
+            </div>
+
+            <div class="creative-grid">
+                <div class="panel-card">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <span style="font-size: 2rem;">🎨</span>
+                        <div>
+                            <h3 class="font-display" style="margin: 0; font-size: 1.2rem; color: var(--navy-900);">Kendi Oyununu İcat Et!</h3>
+                            <p style="margin: 2px 0 0; font-size: 0.78rem; color: var(--slate-500);">Hiç oyuncağın olmasaydı arkadaşlarınla hangi oyunu kurardın?</p>
+                        </div>
+                    </div>
+
+                    <div class="inspiration-chips" aria-label="Hızlı İlham Fikirleri">
+                        <button type="button" onclick="applyInspiration('Karsız Kartopu Savaşı', 'Kar yağmasa bile yerden hayali kartopları alır, saklanarak görünmez atışlar yapardık. Vurulan oyuncu donmuş taklidi yapardı!')" class="chip-btn">
+                            ❄️ Karsız Kartopu Savaşı
+                        </button>
+                        <button type="button" onclick="applyInspiration('Görünmez İp Atlama', 'İp olmadan iki arkadaş kollarını ritmik çevirirdi; ortadaki oyuncu hayali ipin üzerinden zıplarken ritmi kaçırırsa sırayı devrederdi.')" class="chip-btn">
+                            🪢 Görünmez İp Atlama
+                        </button>
+                        <button type="button" onclick="applyInspiration('Hayali Kale Maçı', 'İki ağacın arasını hayali kale direği yapar, görünmez topla paslaşıp en yaratıcı golü atan takıma 3 puan yazardık.')" class="chip-btn">
+                            🥅 Hayali Kale Maçı
+                        </button>
+                    </div>
+
+                    <form id="creative-form" onsubmit="submitCreativeGame(event)" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div>
+                            <label for="idea-author" style="display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px;">Adın / Takma Adın</label>
+                            <input type="text" id="idea-author" required maxlength="30" placeholder="Örn: Zeynep K. (5-B)" class="light-input">
+                        </div>
+                        <div>
+                            <label for="idea-title" style="display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px;">İcat Ettiğin Oyunun Adı</label>
+                            <input type="text" id="idea-title" required maxlength="45" placeholder="Örn: Satürn Yer Çekimi Yakalamacası" class="light-input">
+                        </div>
+                        <div>
+                            <label for="idea-desc" style="display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px;">Nasıl Oynanır? Kuralları Nelerdir?</label>
+                            <textarea id="idea-desc" required rows="4" maxlength="250" placeholder="Ortada hayali bir çember ve görünmez top olduğunu hayal ederdik..." class="light-input" style="resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-sport" style="background: linear-gradient(135deg, var(--purple-600), var(--blue-600)); box-shadow: 0 5px 0 #4c1d95;">
+                            📌 Sınıf Panosuna As (+15 Puan)
+                        </button>
+                    </form>
+
+                    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--slate-100);">
+                        <button type="button" onclick="switchScreen('certificate')" class="btn-sport" style="width: 100%;">
+                            🏆 Maçı Bitir ve Sertifikanı Al
+                        </button>
+                    </div>
+                </div>
+
+                <div class="board-panel">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+                        <h3 class="font-display" style="margin: 0; font-size: 1.15rem; color: #451a03;">📋 5. Sınıf Oyun Dünyası Panosu</h3>
+                        <span style="font-size: 0.74rem; font-weight: 700; background: #fde68a; color: #78350f; padding: 4px 10px; border-radius: 9999px;">
+                            Tarayıcıda Kayıtlı
+                        </span>
+                    </div>
+                    <div id="creative-board" class="board-cards"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 5: BAŞARI SERTİFİKASI -->
+        <section id="screen-certificate" class="section-stack hidden">
+            <div class="sub-header">
+                <button type="button" onclick="switchScreen('home')" class="btn-secondary">← Saha Girişi</button>
+                <h2 class="sub-title">Maç Sonu Başarı Sertifikası</h2>
+                <button type="button" onclick="window.print()" class="btn-secondary" style="background: var(--navy-900); color: var(--white); border-color: var(--navy-900);">
+                    🖨️ Yazdır
+                </button>
+            </div>
+
+            <div id="printable-certificate" class="certificate-outer">
+                <div class="certificate-inner">
+                    <div style="font-size: 2.3rem; margin-bottom: 8px;">🏀 🏆 🪐</div>
+                    <p style="margin: 0; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; color: var(--orange-600);">
+                        5. SINIF TÜRKÇE DERSİ • 1. TEMA: OYUN DÜNYASI
+                    </p>
+                    <h2 class="font-display" style="margin: 6px 0 12px; font-size: 1.75rem; color: var(--navy-900);">
+                        HAYAL GÜCÜ VE ÇÖZÜM ÜRETME SERTİFİKASI
+                    </h2>
+                    <p style="margin: 0 auto 14px; max-width: 560px; color: var(--slate-600); font-size: 0.92rem;">
+                        <strong>Oyun Dünyası - Mert Arık'ın "Topsuz Basketbol Oyunu"</strong> metni kapsamında hazırlanan okuma-anlama, söz varlığı ve yaratıcı düşünme parkurlarını başarıyla tamamlayan;
+                    </p>
+
+                    <div style="margin: 10px auto 14px; max-width: 440px;">
+                        <input type="text" id="cert-name-display" value="Değerli 5. Sınıf Öğrencisi" onchange="syncNameFromCert(this.value)" class="font-display" style="width: 100%; text-align: center; font-size: 1.45rem; font-weight: 700; color: var(--orange-600); background: var(--orange-50); border: none; border-bottom: 2px dashed var(--orange-400); border-radius: 10px; padding: 6px 12px; outline: none;">
+                        <p style="margin: 4px 0 0; font-size: 0.72rem; color: var(--slate-500);">(İsmini düzenlemek için yukarıdaki yazıya tıklayabilirsin)</p>
+                    </div>
+
+                    <div class="cert-stats-grid">
+                        <div class="cert-stat-box" style="background: var(--amber-100); border-color: #fde68a;">
+                            <div style="font-size: 0.68rem; font-weight: 700; color: var(--slate-600);">TOPLAM SKOR</div>
+                            <div id="cert-score" class="font-display" style="font-size: 1.35rem; font-weight: 700; color: var(--navy-900); margin-top: 2px;">0 Puan</div>
+                        </div>
+                        <div class="cert-stat-box" style="background: var(--orange-50); border-color: #fed7aa;">
+                            <div style="font-size: 0.68rem; font-weight: 700; color: var(--slate-600);">KAZANILAN UNVAN</div>
+                            <div id="cert-rank" class="font-display" style="font-size: 0.92rem; font-weight: 700; color: var(--orange-600); margin-top: 5px;">Çaylak Oyuncu</div>
+                        </div>
+                        <div class="cert-stat-box" style="background: var(--blue-50); border-color: #bfdbfe;">
+                            <div style="font-size: 0.68rem; font-weight: 700; color: var(--slate-600);">TAMAMLANAN</div>
+                            <div id="cert-modules" class="font-display" style="font-size: 1.35rem; font-weight: 700; color: var(--blue-700); margin-top: 2px;">0 / 4</div>
+                        </div>
+                    </div>
+
+                    <p style="margin: 14px 0; font-style: italic; font-weight: 700; font-size: 0.88rem; color: var(--slate-600);">
+                        "Oyunlarda bir sorun varsa bir öğrenme fırsatı da vardı." — Mert Arık
+                    </p>
+
+                    <div style="padding-top: 12px; border-top: 1px solid var(--slate-200); display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--slate-500);">
+                        <span>Tarih: <strong id="cert-date" style="color: var(--slate-700);"></strong></span>
+                        <span>🏀 Oyun Sahası • Topsuz Basketbol Ligi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- METİN ÖZETİ MODAL -->
+    <div id="story-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">📖</span>
+                    <div>
+                        <h3 id="story-modal-title" class="font-display" style="margin: 0; font-size: 1.05rem; color: var(--orange-400);">Topsuz Basketbol Oyunu (Metin Özeti)</h3>
+                        <p style="margin: 2px 0 0; font-size: 0.74rem; color: var(--slate-300);">5. Sınıf Türkçe • 1. Tema: Oyun Dünyası • Yazar: Mert Arık</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleStoryModal(false)" class="btn-secondary" style="background: var(--slate-800); color: var(--white); border-color: var(--slate-700);">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-top: 0;">
+                    Kasabada basketbol maçı yapan <strong>Moni, Mete, İnci, Taci ve Mert</strong> büyük bir sürprizle karşılaşır: <strong>Basketbol topları patlar!</strong> Herkes "Keşke patlamasaydı!" diye üzülürken, hayal gücü geniş ve çözüm üreten lider ruhlu <strong>Moni</strong> pes etmez ve <em>"topsuz basketbol"</em> oynama fikrini ortaya atar.
+                </p>
+                <p>
+                    Arkadaşları önce <em>"Topsuz basketbol maçı mı? Nasıl yani?"</em> diye şaşırsa da hemen ardından <em>"İnanılmaz!"</em> diyerek oyuna katılırlar. Ortada görünmeyen, hayali bir topla muhteşem bir maç başlar!
+                </p>
+                <p>
+                    Maçın en heyecanlı anında <strong>Mete</strong>, hayali topa basıp ayağını burkmuş gibi abartılı bir şekilde yerde kıvranmaya başlar. Moni önce <em>"Acaba gerçekten topa mı bastı?"</em> diye şüpheye düşse de hemen oyun başlar: <strong>Moni, İnci ve Taci</strong> siren sesi çıkarıp ambulansla olay yerine gelen sağlık görevlileri olurlar! Mete'nin ayağına buz tutup <strong>sargı bezi</strong> ile sararlar ve onu <strong>sedyeyle</strong> saha kenarına taşırlar.
+                </p>
+                <p style="margin-bottom: 0;">
+                    Tedavi için Uzay Korsanları tehlikesini veya okyanustaki Denizaltı Hastanesini değil, tıbbın çok geliştiği tam teşekküllü <strong>"Satürn Devlet Hastanesi"</strong>ni seçerler. Mete orada hemencecik iyileşip sahaya döner. Çünkü yazar Mert Arık'ın dediği gibi: <strong>"Oyunlarda bir sorun varsa bir öğrenme fırsatı da vardı."</strong>
+                </p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" onclick="toggleStoryModal(false)" class="btn-sport">Anladım, Oyuna Dön! 🏀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YAYIN & YEDEK MODAL -->
+    <div id="publish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+        <div class="modal-box" style="max-width: 760px;">
+            <div class="modal-head">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">🌐</span>
+                    <div>
+                        <h3 id="publish-modal-title" class="font-display" style="margin: 0; font-size: 1.05rem; color: #7dd3fc;">Paylaşılabilir Web Bağlantısı &amp; İlerleme Yedeği</h3>
+                        <p style="margin: 2px 0 0; font-size: 0.74rem; color: var(--slate-300);">Tek dosya • Çevrimdışı (Offline) uyumlu • Harici paket bağımlılığı yok</p>
+                    </div>
+                </div>
+                <button type="button" onclick="togglePublishModal(false)" class="btn-secondary" style="background: var(--slate-800); color: var(--white); border-color: var(--slate-700);">✕</button>
+            </div>
+
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: var(--emerald-50); border: 1px solid #6ee7b7; border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; color: #064e3b;">
+                    <strong>✅ Tam Bağımsız Tek Dosya:</strong> Bu sayfa tek başına çalışır. İster bilgisayarda çift tıklayarak çevrimdışı açın, ister herhangi bir statik web alanına yükleyerek doğrudan paylaşılabilir bir bağlantı oluşturun.
+                </div>
+
+                <div>
+                    <h4 class="font-display" style="margin: 0 0 8px; font-size: 0.98rem; color: var(--navy-900);">1. Paylaşılabilir İnternet Linki Oluşturma Adımları</h4>
+                    <ol style="margin: 0; padding-left: 20px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 6px;">
+                        <li>Bu sayfa kodunu bilgisayarınızda <code>index.html</code> adıyla kaydedin.</li>
+                        <li><strong>Netlify Drop:</strong> Tarayıcıda Netlify Drop sayfasını açıp <code>index.html</code> dosyasını sürükleyerek anında paylaşılabilir bir web bağlantısı alın.</li>
+                        <li><strong>GitHub Pages:</strong> Yeni bir depo oluşturun, <code>index.html</code> dosyasını yükleyin ve <em>Settings &gt; Pages</em> bölümünden yayınlayın.</li>
+                    </ol>
+                </div>
+
+                <div class="code-snippet">npx --yes serve . -l 8080
+# veya Python ile yerel sunucu:
+python3 -m http.server 8080</div>
+
+                <div>
+                    <h4 class="font-display" style="margin: 0 0 8px; font-size: 0.98rem; color: var(--navy-900);">2. Öğrenci / Sınıf Verisi (JSON Dışa &amp; İçe Aktar)</h4>
+                    <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--slate-600);">
+                        Skorunuzu, tamamlanan çeyrekleri ve sınıf panosu fikirlerinizi JSON dosyası olarak indirebilir veya başka bir cihazdan geri yükleyebilirsiniz.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                        <button type="button" onclick="exportProgressJSON()" class="btn-secondary" style="background: var(--blue-50); color: var(--blue-700); border-color: #93c5fd;">
+                            ⬇️ JSON Olarak İndir
+                        </button>
+                        <label class="btn-secondary" style="background: var(--amber-100); color: #78350f; border-color: #fcd34d; display: inline-flex; align-items: center; gap: 6px;">
+                            <span>⬆️ JSON İçe Aktar</span>
+                            <input type="file" id="import-json-input" accept=".json,application/json" onchange="importProgressJSON(event)" style="display: none;">
+                        </label>
+                        <button type="button" onclick="resetLocalProgress()" class="btn-secondary" style="background: var(--rose-50); color: var(--rose-600); border-color: #fda4af;">
+                            🗑️ Yerel Veriyi Sıfırla
+                        </button>
+                    </div>
+                    <p id="json-action-status" style="margin: 8px 0 0; font-size: 0.82rem; font-weight: 700; color: var(--emerald-600);"></p>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button type="button" onclick="togglePublishModal(false)" class="btn-sport">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        5. Sınıf Türkçe • 1. Tema: Oyun Dünyası • <strong>Mert Arık - "Topsuz Basketbol Oyunu"</strong> • Oyun Sahası Tek Dosya Sürümü
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. TAMAMEN YEREL WEB AUDIO SES SENTEZLEYİCİ
+           ========================================================= */
+        const STORAGE_KEY = "oyun_sahasi_topsuz_basketbol_mert_arik_v1";
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(function () {});
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+            saveToStorage();
+            if (soundEnabled) {
+                initAudio();
+                playTone(523.25, "sine", 0.12, 0.15, 0);
+            }
+        }
+
+        function playTone(freq, type, duration, volume, delay) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime + (delay || 0);
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || "sine";
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(volume || 0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration);
+            } catch (err) {}
+        }
+
+        function playSwishSound() {
+            playTone(523.25, "triangle", 0.18, 0.24, 0);
+            playTone(659.25, "triangle", 0.18, 0.24, 0.08);
+            playTone(783.99, "triangle", 0.22, 0.24, 0.16);
+            playTone(1046.50, "sine", 0.35, 0.28, 0.24);
+        }
+
+        function playMissSound() {
+            playTone(220, "sawtooth", 0.18, 0.18, 0);
+            playTone(165, "sawtooth", 0.28, 0.18, 0.14);
+        }
+
+        function playSirenSound() {
+            playTone(780, "sine", 0.24, 0.2, 0);
+            playTone(560, "sine", 0.24, 0.2, 0.24);
+            playTone(780, "sine", 0.24, 0.2, 0.48);
+            playTone(560, "sine", 0.26, 0.2, 0.72);
+        }
+
+        function playApplauseSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            notes.forEach(function (n, idx) {
+                playTone(n, "triangle", 0.16, 0.22, idx * 0.09);
+            });
+        }
+
+        function playWhistleSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const lfo = audioCtx.createOscillator();
+                const lfoGain = audioCtx.createGain();
+                const mainGain = audioCtx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(2800, audioCtx.currentTime);
+
+                lfo.frequency.setValueAtTime(38, audioCtx.currentTime);
+                lfoGain.gain.setValueAtTime(140, audioCtx.currentTime);
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+
+                mainGain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+                mainGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+
+                osc.connect(mainGain);
+                mainGain.connect(audioCtx.destination);
+
+                osc.start();
+                lfo.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+                lfo.stop(audioCtx.currentTime + 0.45);
+            } catch (err) {}
+        }
+
+        /* =========================================================
+           2. DURUM YÖNETİMİ & LOCALSTORAGE KALICILIĞI
+           ========================================================= */
+        const defaultBoardIdeas = [
+            {
+                author: "Moni'nin Arkadaşı (5-A)",
+                title: "Karsız Kartopu Savaşı",
+                desc: "Kış gelmese bile yerden hayali kar topları yuvarlar, siperlerin arkasına saklanıp birbirimize görünmez kartopları atardık. Vurulan kişi donmuş taklidi yapardı!",
+                color: "background-color:#e0f2fe;border-color:#7dd3fc;"
+            },
+            {
+                author: "Elif S. (5-C)",
+                title: "Görünmez İp Atlama Yarışı",
+                desc: "İpimiz olmasaydı iki arkadaş elimizde ip varmış gibi kollarımızı çevirirdik. Ortadaki kişi ritme uyarak zıplardı, ritmi kaçıran yanardı!",
+                color: "background-color:#fef9c3;border-color:#fde047;"
+            },
+            {
+                author: "Mert T. (5-B)",
+                title: "Satürn Yer Çekimi Yakalamacası",
+                desc: "Hiçbir oyuncak gerekmez! Uzayda yürüyormuş gibi ağır çekimde zıplayarak arkadaşlarımızı yakalamaya çalışırdık.",
+                color: "background-color:#d1fae5;border-color:#6ee7b7;"
+            }
+        ];
+
+        const appState = {
+            playerName: "",
+            totalScore: 0,
+            completedModules: {
+                mod1: false,
+                mod2: false,
+                mod3: false,
+                mod4: false
+            },
+            creativeBonusClaimed: false,
+            boardIdeas: defaultBoardIdeas.slice()
+        };
+
+        function saveToStorage() {
+            try {
+                const payload = {
+                    soundEnabled: soundEnabled,
+                    playerName: appState.playerName,
+                    totalScore: appState.totalScore,
+                    completedModules: appState.completedModules,
+                    creativeBonusClaimed: appState.creativeBonusClaimed,
+                    boardIdeas: appState.boardIdeas
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {}
+        }
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.soundEnabled === "boolean") {
+                    soundEnabled = parsed.soundEnabled;
+                    document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+                }
+                if (typeof parsed.playerName === "string" && parsed.playerName.trim()) {
+                    appState.playerName = parsed.playerName.trim();
+                    document.getElementById("player-name-input").value = appState.playerName;
+                    document.getElementById("cert-name-display").value = appState.playerName;
+                    document.getElementById("idea-author").value = appState.playerName;
+                }
+                if (typeof parsed.totalScore === "number" && parsed.totalScore >= 0) {
+                    appState.totalScore = parsed.totalScore;
+                }
+                if (parsed.completedModules && typeof parsed.completedModules === "object") {
+                    appState.completedModules.mod1 = Boolean(parsed.completedModules.mod1);
+                    appState.completedModules.mod2 = Boolean(parsed.completedModules.mod2);
+                    appState.completedModules.mod3 = Boolean(parsed.completedModules.mod3);
+                    appState.completedModules.mod4 = Boolean(parsed.completedModules.mod4);
+                }
+                appState.creativeBonusClaimed = Boolean(parsed.creativeBonusClaimed);
+                if (Array.isArray(parsed.boardIdeas) && parsed.boardIdeas.length > 0) {
+                    appState.boardIdeas = parsed.boardIdeas;
+                }
+            } catch (err) {}
+        }
+
+        function syncAllUI() {
+            document.getElementById("global-score").textContent = String(appState.totalScore).padStart(2, "0");
+            updateRank();
+            applyBadgeUI("mod1", "1. Isınma Turu", appState.completedModules.mod1);
+            applyBadgeUI("mod2", "2. Kelime Potası", appState.completedModules.mod2);
+            applyBadgeUI("mod3", "3. Hızlı Hücum", appState.completedModules.mod3);
+            applyBadgeUI("mod4", "4. Hayal Oyunun", appState.completedModules.mod4);
+            updateCertificate();
+            renderCreativeBoard();
+        }
+
+        function applyBadgeUI(modKey, label, isDone) {
+            const badge = document.getElementById("badge-" + modKey);
+            if (!badge) return;
+            if (isDone) {
+                badge.textContent = label + " ✅";
+                badge.className = "q-badge done";
+            } else {
+                badge.textContent = label + " ⏳";
+                badge.className = "q-badge";
+            }
+        }
+
+        function addScore(points) {
+            appState.totalScore += points;
+            document.getElementById("global-score").textContent = String(appState.totalScore).padStart(2, "0");
+            updateRank();
+            updateCertificate();
+            saveToStorage();
+        }
+
+        function updateRank() {
+            const s = appState.totalScore;
+            const rankIcon = document.getElementById("rank-icon");
+            const rankTitle = document.getElementById("rank-title");
+            if (s >= 50) {
+                rankIcon.textContent = "👑";
+                rankTitle.textContent = "Hayal Gücü Şampiyonu";
+            } else if (s >= 25) {
+                rankIcon.textContent = "🌟";
+                rankTitle.textContent = "Oyun Kurucu";
+            } else {
+                rankIcon.textContent = "🏀";
+                rankTitle.textContent = "Çaylak Oyuncu";
+            }
+        }
+
+        function markModuleComplete(modKey, label) {
+            appState.completedModules[modKey] = true;
+            applyBadgeUI(modKey, label, true);
+            updateCertificate();
+            saveToStorage();
+        }
+
+        function savePlayerName() {
+            const input = document.getElementById("player-name-input");
+            const name = input.value.trim();
+            if (name) {
+                appState.playerName = name;
+                document.getElementById("cert-name-display").value = name;
+                document.getElementById("idea-author").value = name;
+                const msg = document.getElementById("welcome-player-msg");
+                msg.textContent = "Hoş geldin " + name + "! Takımın seni bekliyor, aşağıdan bir çeyrek seçerek maça başla!";
+                msg.classList.remove("hidden");
+                saveToStorage();
+                playWhistleSound();
+            } else {
+                input.focus();
+            }
+        }
+
+        function syncNameFromCert(val) {
+            appState.playerName = val.trim() || "Değerli 5. Sınıf Öğrencisi";
+            document.getElementById("player-name-input").value = appState.playerName;
+            saveToStorage();
+        }
+
+        function updateCertificate() {
+            document.getElementById("cert-score").textContent = appState.totalScore + " Puan";
+            document.getElementById("cert-rank").textContent = document.getElementById("rank-title").textContent;
+            const doneCount = Object.values(appState.completedModules).filter(Boolean).length;
+            document.getElementById("cert-modules").textContent = doneCount + " / 4";
+        }
+
+        function updateQuarterNav(screenName) {
+            const navIds = ["home", "quiz", "vocab", "fastbreak", "creative"];
+            navIds.forEach(function (key) {
+                const btn = document.getElementById("qnav-" + key);
+                if (!btn) return;
+                btn.classList.toggle("active", key === screenName);
+            });
+        }
+
+        function switchScreen(screenName) {
+            const screens = ["home", "quiz", "vocab", "fastbreak", "creative", "certificate"];
+            screens.forEach(function (s) {
+                document.getElementById("screen-" + s).classList.add("hidden");
+            });
+            document.getElementById("screen-" + screenName).classList.remove("hidden");
+            updateQuarterNav(screenName);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            if (screenName === "quiz" && quizIndex === 0 && !quizAnswered) {
+                renderQuizQuestion();
+            }
+            if (screenName === "certificate") {
+                updateCertificate();
+            }
+        }
+
+        function toggleStoryModal(show) {
+            document.getElementById("story-modal").classList.toggle("hidden", !show);
+        }
+
+        function togglePublishModal(show) {
+            document.getElementById("publish-modal").classList.toggle("hidden", !show);
+        }
+
+        /* =========================================================
+           3. JSON DIŞA / İÇE AKTARMA & YEREL VERİ YÖNETİMİ
+           ========================================================= */
+        function exportProgressJSON() {
+            const dataStr = JSON.stringify({
+                app: "Oyun Sahasi - Topsuz Basketbol Oyunu (Mert Arik)",
+                exportedAt: new Date().toISOString(),
+                soundEnabled: soundEnabled,
+                playerName: appState.playerName,
+                totalScore: appState.totalScore,
+                completedModules: appState.completedModules,
+                creativeBonusClaimed: appState.creativeBonusClaimed,
+                boardIdeas: appState.boardIdeas
+            }, null, 2);
+
+            const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "topsuz-basketbol-ilerleme.json";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            document.getElementById("json-action-status").textContent = "✅ İlerleme ve pano verileri JSON olarak indirildi.";
+        }
+
+        function importProgressJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(String(e.target.result || "{}"));
+                    if (typeof parsed.playerName === "string") appState.playerName = parsed.playerName;
+                    if (typeof parsed.totalScore === "number") appState.totalScore = Math.max(0, Math.floor(parsed.totalScore));
+                    if (parsed.completedModules && typeof parsed.completedModules === "object") {
+                        appState.completedModules.mod1 = Boolean(parsed.completedModules.mod1);
+                        appState.completedModules.mod2 = Boolean(parsed.completedModules.mod2);
+                        appState.completedModules.mod3 = Boolean(parsed.completedModules.mod3);
+                        appState.completedModules.mod4 = Boolean(parsed.completedModules.mod4);
+                    }
+                    appState.creativeBonusClaimed = Boolean(parsed.creativeBonusClaimed);
+                    if (Array.isArray(parsed.boardIdeas) && parsed.boardIdeas.length > 0) {
+                        appState.boardIdeas = parsed.boardIdeas;
+                    }
+                    if (appState.playerName) {
+                        document.getElementById("player-name-input").value = appState.playerName;
+                        document.getElementById("cert-name-display").value = appState.playerName;
+                        document.getElementById("idea-author").value = appState.playerName;
+                    }
+                    saveToStorage();
+                    syncAllUI();
+                    document.getElementById("json-action-status").textContent = "✅ JSON verisi başarıyla içe aktarıldı!";
+                } catch (err) {
+                    document.getElementById("json-action-status").textContent = "❌ Geçersiz JSON dosyası seçildi.";
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        function resetLocalProgress() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {}
+            appState.playerName = "";
+            appState.totalScore = 0;
+            appState.completedModules = { mod1: false, mod2: false, mod3: false, mod4: false };
+            appState.creativeBonusClaimed = false;
+            appState.boardIdeas = defaultBoardIdeas.slice();
+            document.getElementById("player-name-input").value = "";
+            document.getElementById("cert-name-display").value = "Değerli 5. Sınıf Öğrencisi";
+            document.getElementById("idea-author").value = "";
+            document.getElementById("welcome-player-msg").classList.add("hidden");
+            syncAllUI();
+            document.getElementById("json-action-status").textContent = "🔄 Yerel veriler sıfırlandı.";
+        }
+
+        /* =========================================================
+           4. 1. ÇEYREK: ISINMA TURU (METNİ ANLAMA)
+           ========================================================= */
+        const quizQuestions = [
+            {
+                category: "Olay Örgüsü",
+                points: 2,
+                question: "Çocukların kasabada oynadıkları basketbol maçı neden yarım kalmak üzereydi?",
+                options: [
+                    "Havanın aniden kararması ve yağmur yağması nedeniyle",
+                    "Basketbol toplarının patlaması nedeniyle",
+                    "Potanın direğinin kırılması nedeniyle",
+                    "Annelerinin çocukları eve çağırması nedeniyle"
+                ],
+                correct: 1,
+                explanation: "Doğru! Kasabada basketbol maçı yaparken topları patlar ve herkes 'Keşke patlamasaydı!' diye üzülür."
+            },
+            {
+                category: "Karakterler",
+                points: 2,
+                question: "Top patladığında pes etmeyip 'topsuz basketbol' oynama fikrini kim ortaya attı?",
+                options: ["Mete", "Taci", "Moni", "İnci"],
+                correct: 2,
+                explanation: "Harika! Çözüm üreten, hayal gücü geniş ve lider ruhlu kahramanımız Moni pes etmeyip bu fikri ortaya attı."
+            },
+            {
+                category: "Olay Örgüsü",
+                points: 2,
+                question: "Çocuklar Moni'nin 'topsuz basketbol' fikrine ilk anda nasıl tepki verdi?",
+                options: [
+                    "Önce çok şaşırdılar, ardından sevinip oyuna katıldılar",
+                    "Bu fikri beğenmeyip evlerine dağıldılar",
+                    "Moni'ye kızıp başka bir mahalleye gittiler",
+                    "Topsuz oynanamayacağını söyleyerek maçı iptal ettiler"
+                ],
+                correct: 0,
+                explanation: "Tam isabet! Çocuklar önce 'Topsuz basketbol maçı mı? Nasıl yani?' diye şaşırdı, sonra 'İnanılmaz!' diyerek oyuna katıldı."
+            },
+            {
+                category: "Karakterler",
+                points: 2,
+                question: "Maç sırasında hayali topa basıp ayağını burkmuş gibi yerde kıvranarak sakatlanma taklidi yapan kahraman kimdir?",
+                options: ["Mert", "Moni", "Taci", "Mete"],
+                correct: 3,
+                explanation: "Süper! Mete hayali topa basıp ayağını burkmuş gibi abartılı bir şekilde yerde kıvranmaya başladı."
+            },
+            {
+                category: "Olay Örgüsü",
+                points: 3,
+                question: "Mete sakatlandığında kimler sağlık görevlisi olup siren sesi çıkararak ambulansla olay yerine geldi?",
+                options: [
+                    "Kasabadaki gerçek doktor ve hemşireler",
+                    "Moni, İnci ve Taci",
+                    "Sadece Mert ve mahalle muhtarı",
+                    "Uzay Korsanları"
+                ],
+                correct: 1,
+                explanation: "3'lük basket! Moni, İnci ve Taci sağlık görevlisi oldu; Mete'nin ayağına buz tutup sargı bezi sardılar ve sedyeyle taşıdılar."
+            },
+            {
+                category: "Hayal Gücü & Mekân",
+                points: 3,
+                question: "Mete tedavi olmak için hangi hastaneyi seçti?",
+                options: [
+                    "Denizaltı Hastanesini",
+                    "Kasaba Sağlık Ocağını",
+                    "Satürn Devlet Hastanesini",
+                    "Uzay Korsanları Hastanesini"
+                ],
+                correct: 2,
+                explanation: "Muhteşem! Mete, Uzay Korsanları tehlikesini veya Denizaltı Hastanesini değil, tıbbın çok geliştiği tam teşekküllü Satürn Devlet Hastanesini seçti."
+            },
+            {
+                category: "Ana Düşünce",
+                points: 3,
+                question: "Yazar Mert Arık'ın metinde vurguladığı 'Oyunlarda bir sorun varsa bir öğrenme fırsatı da vardı.' sözüyle ne anlatılmaktadır?",
+                options: [
+                    "Sorunlar karşısında pes etmeyip hayal gücüyle çözüm aramanın bizi geliştirdiği",
+                    "Sadece çok pahalı oyuncaklarla güzel oyunlar oynanabileceği",
+                    "Oyun sırasında sakatlananların bir daha maça alınmaması gerektiği",
+                    "Kuralsız oyunların her zaman daha eğlenceli olduğu"
+                ],
+                correct: 0,
+                explanation: "Harika bir çıkarım! Karşılaşılan sorunlar karşısında pes etmek yerine hayal gücünü kullanarak yeni çözümler üretmek bizi geliştirir."
+            },
+            {
+                category: "Tema Bilgisi",
+                points: 3,
+                question: "Mert Arık'ın yazdığı 'Topsuz Basketbol Oyunu' metni 5. sınıf Türkçe ders kitabının hangi temasında yer almaktadır?",
+                options: [
+                    "Doğa ve Evren",
+                    "Milli Kültürümüz",
+                    "Oyun Dünyası",
+                    "Bilim ve Teknoloji"
+                ],
+                correct: 2,
+                explanation: "Maçın son saniye üçlüğü! Bu metin 5. Sınıf Türkçe Ders Kitabının 1. Teması olan 'Oyun Dünyası'nda yer almaktadır."
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizRoundScore = 0;
+        let quizStreak = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[quizIndex];
+            document.getElementById("quiz-progress-text").textContent = "Soru " + (quizIndex + 1) + " / " + quizQuestions.length;
+            document.getElementById("quiz-category-tag").textContent = q.category;
+            document.getElementById("quiz-question-text").textContent = q.question;
+            document.getElementById("shot-type-badge").textContent = q.points === 3 ? "🔥 3 SAYILIK ATIŞ" : "🏀 2 SAYILIK ATIŞ";
+
+            const ball = document.getElementById("quiz-ball");
+            ball.classList.remove("animate-shoot", "animate-miss");
+            ball.setAttribute("transform", "translate(110, 165)");
+            ball.style.opacity = "1";
+
+            document.getElementById("shot-result-banner").classList.add("hidden");
+            document.getElementById("quiz-feedback-area").classList.add("hidden");
+
+            const optionsContainer = document.getElementById("quiz-options");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach(function (opt, idx) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn";
+                btn.innerHTML = '<span class="option-letter">' + letters[idx] + "</span><span>" + opt + "</span>";
+                btn.onclick = function () {
+                    handleQuizAnswer(idx, btn);
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIdx, selectedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+            const allBtns = document.getElementById("quiz-options").querySelectorAll("button");
+            const ball = document.getElementById("quiz-ball");
+            const net = document.getElementById("quiz-hoop-net");
+            const banner = document.getElementById("shot-result-banner");
+            const feedbackArea = document.getElementById("quiz-feedback-area");
+            const explanationBox = document.getElementById("quiz-explanation");
+
+            allBtns.forEach(function (b, i) {
+                b.disabled = true;
+                if (i === q.correct) {
+                    b.classList.add("option-correct");
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                playSwishSound();
+                ball.removeAttribute("transform");
+                ball.classList.add("animate-shoot");
+                setTimeout(function () {
+                    net.classList.remove("swish-net");
+                    void net.offsetWidth;
+                    net.classList.add("swish-net");
+                }, 520);
+
+                quizStreak++;
+                quizRoundScore += q.points;
+                addScore(q.points);
+                document.getElementById("quiz-round-score").textContent = String(quizRoundScore);
+                document.getElementById("streak-badge").textContent = "Seri: " + quizStreak + " 🔥";
+                document.getElementById("coach-comment").textContent = "Müthiş şut! Hayali top tam çemberin ortasından geçti!";
+
+                banner.textContent = "+" + q.points + " SAYI! 🏀";
+                banner.style.background = "var(--emerald-500)";
+                banner.style.color = "#ffffff";
+                banner.classList.remove("hidden");
+
+                explanationBox.className = "feedback-msg feedback-ok";
+                explanationBox.innerHTML = "<strong>🎉 Harika Atış!</strong> " + q.explanation;
+            } else {
+                playMissSound();
+                ball.removeAttribute("transform");
+                ball.classList.add("animate-miss");
+                selectedBtn.classList.add("option-wrong");
+
+                quizStreak = 0;
+                document.getElementById("streak-badge").textContent = "Seri: 0 🔥";
+                document.getElementById("coach-comment").textContent = "Top çemberden sekti! Açıklamayı okuyup bir sonraki şuta odaklan.";
+
+                banner.textContent = "ÇEMBERDEN SEKTİ!";
+                banner.style.background = "var(--rose-600)";
+                banner.style.color = "#ffffff";
+                banner.classList.remove("hidden");
+
+                explanationBox.className = "feedback-msg feedback-err";
+                explanationBox.innerHTML = "<strong>💡 Doğru Cevabı İnceleyelim:</strong> " + q.explanation;
+            }
+
+            const nextBtn = document.getElementById("quiz-next-btn");
+            nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? "1. Çeyreği Tamamla 🏆" : "Sonraki Atış →";
+            feedbackArea.classList.remove("hidden");
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                markModuleComplete("mod1", "1. Isınma Turu");
+                playApplauseSound();
+                switchScreen("home");
+            }
+        }
+
+        /* =========================================================
+           5. 2. ÇEYREK: KELİME POTASI (8 HEDEF KELİME)
+           ========================================================= */
+        const vocabPairs = [
+            { id: 1, word: "Siren", def: "Tehlike bildirmek veya yol istemek için kullanılan, keskin ses çıkaran alet." },
+            { id: 2, word: "Ambulans", def: "Hasta veya yaralı taşımaya yarayan özel donanımlı araç, cankurtaran." },
+            { id: 3, word: "Sedye", def: "Hasta veya yaralı taşımaya yarayan, iki sırık arasına gerilmiş bez veya portatif yatak." },
+            { id: 4, word: "Sargı bezi", def: "Yaraları sarmakta kullanılan seyrek dokunmuş ince bez." },
+            { id: 5, word: "Pes etmek", def: "Yenilgiyi kabul etmek, vazgeçmek." },
+            { id: 6, word: "Kıvranmak", def: "Acı, üzüntü veya sıkıntı içinde sağa sola dönüp bükülmek." },
+            { id: 7, word: "Teşekkül", def: "Bütün bölümleri ve araç gereçleri eksiksiz olan, tam donanımlı (tam teşekküllü)." },
+            { id: 8, word: "Yıldırmak", def: "Bir kimseyi korkutup bir işten vazgeçirmek, gözünü korkutmak." }
+        ];
+
+        let selectedWordId = null;
+        const matchedVocabIds = new Set();
+        let vocabMistakes = 0;
+
+        function initVocabGame() {
+            const wordsContainer = document.getElementById("vocab-words-list");
+            const defsContainer = document.getElementById("vocab-defs-list");
+            wordsContainer.innerHTML = "";
+            defsContainer.innerHTML = "";
+            selectedWordId = null;
+            matchedVocabIds.clear();
+            vocabMistakes = 0;
+            document.getElementById("vocab-matched-count").textContent = "0";
+            document.getElementById("vocab-complete-box").classList.add("hidden");
+
+            const shuffledWords = vocabPairs.slice().sort(function () { return Math.random() - 0.5; });
+            const shuffledDefs = vocabPairs.slice().sort(function () { return Math.random() - 0.5; });
+
+            shuffledWords.forEach(function (item) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = "vocab-word-" + item.id;
+                btn.className = "vocab-word-btn";
+                btn.innerHTML = "<span>🏀 " + item.word + '</span><span style="font-size:0.75rem;">Seç</span>';
+                btn.onclick = function () { selectVocabWord(item.id); };
+                wordsContainer.appendChild(btn);
+            });
+
+            shuffledDefs.forEach(function (item) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = "vocab-def-" + item.id;
+                btn.className = "vocab-def-btn";
+                btn.textContent = item.def;
+                btn.onclick = function () { selectVocabDef(item.id); };
+                defsContainer.appendChild(btn);
+            });
+        }
+
+        function selectVocabWord(id) {
+            if (matchedVocabIds.has(id)) return;
+            selectedWordId = id;
+            playTone(440, "sine", 0.1, 0.14, 0);
+
+            vocabPairs.forEach(function (p) {
+                if (!matchedVocabIds.has(p.id)) {
+                    const el = document.getElementById("vocab-word-" + p.id);
+                    el.className = p.id === id ? "vocab-word-btn selected" : "vocab-word-btn";
+                }
+            });
+
+            const chosen = vocabPairs.find(function (p) { return p.id === id; });
+            const banner = document.getElementById("vocab-status-banner");
+            banner.style.background = "var(--orange-100)";
+            banner.style.borderColor = "#fdba74";
+            banner.style.color = "#7c2d12";
+            banner.innerHTML = '🎯 <strong>"' + chosen.word + '"</strong> kelimesi seçildi! Şimdi sağ taraftan doğru sözlük anlamını bul.';
+        }
+
+        function selectVocabDef(defId) {
+            if (matchedVocabIds.has(defId)) return;
+            const banner = document.getElementById("vocab-status-banner");
+
+            if (!selectedWordId) {
+                playMissSound();
+                banner.style.background = "var(--amber-100)";
+                banner.style.borderColor = "#fcd34d";
+                banner.style.color = "#78350f";
+                banner.textContent = "⚠️ Önce sol taraftan turuncu bir hedef kelime topu seçmelisin!";
+                return;
+            }
+
+            if (selectedWordId === defId) {
+                if (defId === 1 || defId === 2) {
+                    playSirenSound();
+                } else {
+                    playSwishSound();
+                }
+                matchedVocabIds.add(defId);
+                addScore(2);
+
+                const wordObj = vocabPairs.find(function (p) { return p.id === defId; });
+                const wordEl = document.getElementById("vocab-word-" + defId);
+                const defEl = document.getElementById("vocab-def-" + defId);
+
+                wordEl.disabled = true;
+                wordEl.className = "vocab-word-btn matched";
+                wordEl.innerHTML = "<span>✅ " + wordObj.word + '</span><span style="font-size:0.75rem;">+2 Puan</span>';
+
+                defEl.disabled = true;
+                defEl.className = "vocab-def-btn matched";
+
+                selectedWordId = null;
+                document.getElementById("vocab-matched-count").textContent = String(matchedVocabIds.size);
+
+                banner.style.background = "var(--emerald-100)";
+                banner.style.borderColor = "#6ee7b7";
+                banner.style.color = "#064e3b";
+                banner.textContent = "🏀 Basket! Harika bir kelime eşleştirmesi (+2 Puan)!";
+
+                if (matchedVocabIds.size === vocabPairs.length) {
+                    let summaryText = "Metnin söz varlığına tamamen hâkim oldun ve +16 puan kazandın!";
+                    if (vocabMistakes === 0) {
+                        addScore(5);
+                        summaryText = "Hiç hata yapmadan tüm kelimeleri eşleştirdin! +16 puanın yanına +5 Hatasız Eşleştirme Bonusu kazandın!";
+                    }
+                    document.getElementById("vocab-complete-summary").textContent = summaryText;
+                    markModuleComplete("mod2", "2. Kelime Potası");
+                    playApplauseSound();
+                    document.getElementById("vocab-complete-box").classList.remove("hidden");
+                }
+            } else {
+                vocabMistakes++;
+                playMissSound();
+                const defEl = document.getElementById("vocab-def-" + defId);
+                defEl.style.background = "var(--rose-100)";
+                defEl.style.borderColor = "var(--rose-500)";
+                setTimeout(function () {
+                    defEl.style.background = "";
+                    defEl.style.borderColor = "";
+                }, 500);
+
+                banner.style.background = "var(--rose-100)";
+                banner.style.borderColor = "#fda4af";
+                banner.style.color = "#881337";
+                banner.textContent = "❌ Bu anlam seçtiğin kelimeye ait değil. Tekrar dene!";
+            }
+        }
+
+        /* =========================================================
+           6. 3. ÇEYREK: HIZLI HÜCUM (15 SN ŞUT SAATİ, 8 İFADE)
+           ========================================================= */
+        const fastBreakStatements = [
+            { text: "Çocuklar kasabada futbol oynarken topları patlamıştır.", isTrue: false },
+            { text: "Mete ayağına buz tutulup sargı beziyle sarıldıktan sonra sedyeyle saha kenarına alınmıştır.", isTrue: true },
+            { text: "Mete tedavi için okyanusun derinliklerindeki Denizaltı Hastanesine gitmeyi seçmiştir.", isTrue: false },
+            { text: "Moni, Mete'nin yerde kıvranmasını görünce 'Acaba gerçekten topa mı bastı?' diye şüpheye düşmüştür.", isTrue: true },
+            { text: "Satürn gezegeninde tıp çok geliştiği için Mete hemencecik iyileşip maça dönmüştür.", isTrue: true },
+            { text: "Metnin yazarı Mert Arık'tır.", isTrue: true },
+            { text: "Çocuklar topları patlayınca oyundan vazgeçip evlerine dağılmışlardır.", isTrue: false },
+            { text: "Metinde Uzay Korsanları ile karşılaşma ihtimalinden de söz edilmektedir.", isTrue: true }
+        ];
+
+        let fbIndex = 0;
+        let fbScore = 0;
+        let fbTimeLeft = 15;
+        let fbTimerInterval = null;
+        let fbLocked = false;
+
+        function startFastBreak() {
+            playWhistleSound();
+            fbIndex = 0;
+            fbScore = 0;
+            document.getElementById("fb-score").textContent = "0";
+            document.getElementById("fb-intro").classList.add("hidden");
+            document.getElementById("fb-result-area").classList.add("hidden");
+            document.getElementById("fb-game-area").classList.remove("hidden");
+            loadFastBreakQuestion();
+        }
+
+        function stopFastBreak() {
+            if (fbTimerInterval) {
+                clearInterval(fbTimerInterval);
+                fbTimerInterval = null;
+            }
+        }
+
+        function loadFastBreakQuestion() {
+            stopFastBreak();
+            fbLocked = false;
+            fbTimeLeft = 15;
+
+            const item = fastBreakStatements[fbIndex];
+            document.getElementById("fb-counter").textContent = "İfade " + (fbIndex + 1) + " / " + fastBreakStatements.length;
+            document.getElementById("fb-statement-text").textContent = item.text;
+            document.getElementById("fb-instant-feedback").classList.add("hidden");
+            document.getElementById("fb-statement-card").style.borderColor = "var(--slate-200)";
+
+            updateFbTimerUI();
+            fbTimerInterval = setInterval(function () {
+                fbTimeLeft -= 0.2;
+                if (fbTimeLeft <= 0) {
+                    fbTimeLeft = 0;
+                    updateFbTimerUI();
+                    handleFastBreakTimeout();
+                } else {
+                    updateFbTimerUI();
+                }
+            }, 200);
+        }
+
+        function updateFbTimerUI() {
+            const pct = (fbTimeLeft / 15) * 100;
+            const bar = document.getElementById("fb-timer-bar");
+            bar.style.width = pct + "%";
+            document.getElementById("fb-timer-text").textContent = Math.ceil(fbTimeLeft) + " sn";
+            bar.style.background = fbTimeLeft <= 5
+                ? "var(--rose-500)"
+                : "linear-gradient(90deg, var(--emerald-500), var(--amber-400))";
+        }
+
+        function handleFastBreakTimeout() {
+            if (fbLocked) return;
+            fbLocked = true;
+            stopFastBreak();
+            playWhistleSound();
+
+            const fbBox = document.getElementById("fb-instant-feedback");
+            fbBox.textContent = "⏱️ 15 Saniye Şut Süresi Doldu!";
+            fbBox.style.background = "var(--amber-100)";
+            fbBox.style.color = "#78350f";
+            fbBox.classList.remove("hidden");
+
+            setTimeout(nextFastBreakStep, 1200);
+        }
+
+        function answerFastBreak(userChoice) {
+            if (fbLocked) return;
+            fbLocked = true;
+            stopFastBreak();
+
+            const item = fastBreakStatements[fbIndex];
+            const card = document.getElementById("fb-statement-card");
+            const fbBox = document.getElementById("fb-instant-feedback");
+
+            if (userChoice === item.isTrue) {
+                playSwishSound();
+                fbScore += 2;
+                addScore(2);
+                document.getElementById("fb-score").textContent = String(fbScore);
+                card.style.borderColor = "var(--emerald-500)";
+                fbBox.textContent = "🏀 SAYI! Doğru karar (+2 Puan)";
+                fbBox.style.background = "var(--emerald-100)";
+                fbBox.style.color = "#064e3b";
+            } else {
+                playMissSound();
+                card.style.borderColor = "var(--rose-500)";
+                fbBox.textContent = "🛑 FAUL! Yanlış karar.";
+                fbBox.style.background = "var(--rose-100)";
+                fbBox.style.color = "#881337";
+            }
+            fbBox.classList.remove("hidden");
+
+            setTimeout(nextFastBreakStep, 1100);
+        }
+
+        function nextFastBreakStep() {
+            if (fbIndex < fastBreakStatements.length - 1) {
+                fbIndex++;
+                loadFastBreakQuestion();
+            } else {
+                document.getElementById("fb-game-area").classList.add("hidden");
+                document.getElementById("fb-result-area").classList.remove("hidden");
+                document.getElementById("fb-final-summary").innerHTML = "8 hızlı hücum pozisyonundan toplam <strong>" + fbScore + " puan</strong> çıkardın!";
+                markModuleComplete("mod3", "3. Hızlı Hücum");
+                playApplauseSound();
+            }
+        }
+
+        /* =========================================================
+           7. 4. ÇEYREK: SENİN HAYAL OYUNUN (SINIF PANOSU)
+           ========================================================= */
+        function applyInspiration(title, desc) {
+            document.getElementById("idea-title").value = title;
+            document.getElementById("idea-desc").value = desc;
+            playTone(587.33, "sine", 0.1, 0.14, 0);
+        }
+
+        function renderCreativeBoard() {
+            const board = document.getElementById("creative-board");
+            board.innerHTML = "";
+
+            appState.boardIdeas.forEach(function (idea) {
+                const card = document.createElement("div");
+                card.className = "idea-note";
+                card.setAttribute("style", idea.color || "background-color:#ede9fe;border-color:#a78bfa;");
+                card.innerHTML =
+                    '<div>' +
+                        '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">' +
+                            '<span class="font-display" style="font-weight:700;font-size:0.98rem;color:var(--navy-900);">' + escapeHTML(idea.title) + "</span>" +
+                            "<span>📌</span>" +
+                        "</div>" +
+                        '<p style="margin:0;font-size:0.84rem;color:var(--slate-700);">' + escapeHTML(idea.desc) + "</p>" +
+                    "</div>" +
+                    '<div style="padding-top:8px;border-top:1px solid rgba(15,23,42,0.12);font-size:0.72rem;font-weight:700;color:var(--slate-600);">' +
+                        "✍️ " + escapeHTML(idea.author) +
+                    "</div>";
+                board.appendChild(card);
+            });
+        }
+
+        function submitCreativeGame(e) {
+            e.preventDefault();
+            const author = document.getElementById("idea-author").value.trim();
+            const title = document.getElementById("idea-title").value.trim();
+            const desc = document.getElementById("idea-desc").value.trim();
+            if (!author || !title || !desc) return;
+
+            appState.playerName = author;
+            document.getElementById("player-name-input").value = author;
+            document.getElementById("cert-name-display").value = author;
+
+            appState.boardIdeas.unshift({
+                author: author,
+                title: title,
+                desc: desc,
+                color: "background-color:#ede9fe;border-color:#a78bfa;"
+            });
+
+            if (!appState.creativeBonusClaimed) {
+                appState.creativeBonusClaimed = true;
+                appState.completedModules.mod4 = true;
+                addScore(15);
+                applyBadgeUI("mod4", "4. Hayal Oyunun", true);
+            }
+
+            saveToStorage();
+            renderCreativeBoard();
+            playApplauseSound();
+
+            document.getElementById("idea-title").value = "";
+            document.getElementById("idea-desc").value = "";
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, function (m) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[m];
+            });
+        }
+
+        /* =========================================================
+           8. BAŞLANGIÇ YÜKLEMESİ
+           ========================================================= */
+        window.addEventListener("DOMContentLoaded", function () {
+            loadFromStorage();
+            syncAllUI();
+            initVocabGame();
+
+            const today = new Date();
+            document.getElementById("cert-date").textContent = today.toLocaleDateString("tr-TR", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        });
+    </script>
+</body>
+</html>
